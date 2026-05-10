@@ -1,0 +1,14 @@
+.git
+.github
+.vscode
+*.bat
+*.vbs
+*.xml
+data/*.db
+node_modules/.cache
+dist
+*.md
+!README.md
+*.png
+test_*.js
+nul

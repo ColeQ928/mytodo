@@ -2,10 +2,14 @@
   "name": "mytodo",
   "version": "0.1.0",
   "description": "个人待办事项管理工具，支持企业微信日历同步",
-  "main": "server/index.js",
+  "main": "desktop.js",
+  "bin": "desktop.js",
   "scripts": {
     "start": "node server/index.js",
-    "dev": "node server/index.js"
+    "dev": "node server/index.js",
+    "desktop": "node desktop.js",
+    "pkg:build": "pkg . --targets node18-win-x64 --output dist/MyTodo.exe --compress GZip",
+    "pkg:build:all": "pkg . --targets node18-win-x64,node18-linux-x64,node18-macos-x64 --out-dir dist"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +18,24 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "sql.js": "^1.14.1",
-    "uuid": "^14.0.0"
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "scripts": [
+      "server/**/*.js"
+    ],
+    "assets": [
+      "public/**/*",
+      "server/db/schema.sql",
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "targets": [
+      "node18-win-x64"
+    ],
+    "outputPath": "dist"
   }
 }

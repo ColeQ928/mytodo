@@ -2,7 +2,8 @@ const initSqlJs = require('sql.js');
 const fs = require('fs');
 const path = require('path');
 
-const DB_PATH = path.join(__dirname, '..', '..', 'data', 'mytodo.db');
+// Allow custom DB path via environment variable (for Electron)
+const DB_PATH = process.env.MYTODO_DB_PATH || path.join(__dirname, '..', '..', 'data', 'mytodo.db');
 
 let db = null;
 
