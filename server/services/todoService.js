@@ -19,9 +19,9 @@ function getAll({ list_id, status, priority, search } = {}) {
     query += ' AND priority = ?';
     params.push(Number(priority));
   }
-  if (search && search.trim()) {
+  if (search && search.trim() !== '') {
     query += ' AND (title LIKE ? OR description LIKE ?)';
-    params.push(`%${search}%`, `%${search}%`);
+    params.push(`%${search.trim()}%`, `%${search.trim()}%`);
   }
 
   query += ' ORDER BY sort_order ASC, priority DESC, created_at DESC';
@@ -272,7 +272,8 @@ function mapTodoRow(row) {
     wecom_schedule_id: row[11],
     reminder_time: row[12],
     reminder_sent: row[13],
-    sync_hash: row[14]
+    sync_hash: row[14],
+    kanban_column_id: row[15] || null
   };
 }
 

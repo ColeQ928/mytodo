@@ -23,7 +23,8 @@ function getConfig(listId) {
   if (results.length === 0 || results[0].values.length === 0) {
     return null;
   }
-  return JSON.parse(results[0].values[0][0]);
+  const columns = JSON.parse(results[0].values[0][0]);
+  return { listId, columns };
 }
 
 function saveConfig(listId, columns) {
@@ -45,7 +46,7 @@ function saveConfig(listId, columns) {
 
 function getBoardData(listId) {
   const config = getConfig(listId);
-  if (!config) {
+  if (!config || !config.columns || !Array.isArray(config.columns)) {
     return null;
   }
 

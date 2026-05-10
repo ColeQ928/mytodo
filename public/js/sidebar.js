@@ -13,6 +13,29 @@ const sidebar = {
     this.render();
   },
 
+  async sync() {
+    const btnSync = document.getElementById('btnSync');
+    if (!btnSync) return;
+
+    // 添加加载动画
+    btnSync.classList.add('syncing');
+    btnSync.style.opacity = '0.6';
+    btnSync.disabled = true;
+
+    try {
+      // TODO: 实际的同步逻辑
+      await new Promise(resolve => setTimeout(resolve, 1000)); // 模拟同步
+      showToast('同步成功', 'success');
+    } catch (err) {
+      showToast('同步失败: ' + err.message, 'error');
+    } finally {
+      // 恢复按钮状态
+      btnSync.classList.remove('syncing');
+      btnSync.style.opacity = '1';
+      btnSync.disabled = false;
+    }
+  },
+
   render() {
     const listEl = document.getElementById('listList');
     listEl.innerHTML = this.lists.map(list => `
@@ -37,6 +60,11 @@ const sidebar = {
     // Open settings modal for list management
     document.getElementById('btnManageLists')?.addEventListener('click', () => {
       settingsModal.show();
+    });
+
+    // Sync button
+    document.getElementById('btnSync')?.addEventListener('click', () => {
+      this.sync();
     });
   },
 

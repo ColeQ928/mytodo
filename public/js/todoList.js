@@ -84,7 +84,18 @@ const todoList = {
     document.getElementById('filterStatus').addEventListener('change', e => { this.filters.status = e.target.value; this.load(); });
     document.getElementById('filterPriority').addEventListener('change', e => { this.filters.priority = e.target.value; this.load(); });
     let t;
-    document.getElementById('searchInput').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { this.filters.search = e.target.value; this.load(); }, 300); });
+    document.getElementById('searchInput').addEventListener('input', e => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const searchValue = e.target.value.trim();
+        if (searchValue === '') {
+          this.filters.search = null;
+        } else {
+          this.filters.search = searchValue;
+        }
+        this.load();
+      }, 300);
+    });
     document.getElementById('btnAdd').addEventListener('click', () => todoForm.show());
     document.getElementById('todoList').addEventListener('click', async e => this._handleTodoClick(e));
     document.getElementById('completedList').addEventListener('click', async e => this._handleTodoClick(e));
@@ -117,7 +128,12 @@ const todoForm = {
   },
   show() {
     document.getElementById('todoForm').style.display = 'block';
-    ['todoTitle', 'todoDescription', 'todoDueDate', 'todoReminder'].forEach(id => document.getElementById(id).value = '');
+    ['todoTitle', 'todoDescription'].forEach(id => document.getElementById(id).value = '');
+    // 设置默认日期为今天
+    const today = new Date();
+    const todayStr = today.toISOString().split('T')[0];
+    document.getElementById('todoDueDate').value = todayStr + 'T08:00';
+    document.getElementById('todoReminder').value = '';
     document.getElementById('todoPriority').value = '1';
     document.getElementById('todoTitle').focus();
   },

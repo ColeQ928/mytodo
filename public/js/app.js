@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Initialize kanban
     kanban.init();
+    kanbanConfig.init();
 
     console.log('MyTodo server status: ok');
   } catch (err) {

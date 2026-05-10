@@ -22,6 +22,13 @@ const kanbanConfig = {
     modal.style.display = 'flex';
     document.getElementById('kanbanConfigContent').style.display = 'none';
     document.getElementById('kanbanTemplateSelect').style.display = 'block';
+
+    // 绑定模板按钮事件
+    document.querySelectorAll('.btn-template').forEach(btn => {
+      btn.removeEventListener('click', this._handleTemplateClick);
+      this._handleTemplateClick = () => this.selectTemplate(btn.dataset.template);
+      btn.addEventListener('click', this._handleTemplateClick);
+    });
   },
 
   show() {
@@ -37,6 +44,28 @@ const kanbanConfig = {
 
   hide() {
     document.getElementById('kanbanConfigModal').style.display = 'none';
+    // 清理事件监听器
+    document.removeEventListener('keydown', this._handleEscapeKey);
+    document.getElementById('kanbanConfigModal')?.removeEventListener('click', this._handleOverlayClick);
+  },
+
+  init() {
+    // 点击遮罩层关闭
+    document.getElementById('kanbanConfigModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'kanbanConfigModal') {
+        this.hide();
+      }
+    });
+
+    // ESC 键关闭
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('kanbanConfigModal');
+        if (modal && modal.style.display === 'flex') {
+          this.hide();
+        }
+      }
+    });
   },
 
   renderColumns() {

@@ -211,7 +211,12 @@ const listManager = {
         showToast('清单创建成功', 'success');
         this.creatingNew = false;
         await this.load();
+        // 触发侧边栏刷新
         window.dispatchEvent(new CustomEvent('listsChanged'));
+        // 重新加载侧边栏
+        if (typeof sidebar !== 'undefined' && sidebar.load) {
+          await sidebar.load();
+        }
       } catch (err) {
         showToast(err.message, 'error');
       }

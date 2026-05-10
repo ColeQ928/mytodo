@@ -46,7 +46,14 @@ const api = {
 
   // Todos
   getTodos(params = {}) {
-    const qs = new URLSearchParams(params).toString();
+    // Filter out null/undefined/empty values
+    const cleanParams = {};
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== null && value !== undefined && value !== '') {
+        cleanParams[key] = value;
+      }
+    }
+    const qs = new URLSearchParams(cleanParams).toString();
     return this.request('GET', `/api/todos${qs ? '?' + qs : ''}`);
   },
 
