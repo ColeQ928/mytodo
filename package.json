@@ -1,0 +1,19 @@
+{
+  "name": "mytodo",
+  "version": "0.1.0",
+  "description": "个人待办事项管理工具，支持企业微信日历同步",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "sql.js": "^1.14.1",
+    "uuid": "^14.0.0"
+  }
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTodo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">MyTodo</h1>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="list-list" id="listList"></ul>
+        <button class="btn-calendar" id="btnCalendar">日历</button>
+        <button class="btn-kanban" id="btnKanban">看板</button>
+        <button class="btn-manage-lists" id="btnManageLists">清单管理</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- List View -->
+      <div id="listView">
+        <header class="content-header">
+          <h2 class="current-list-name" id="currentListName">Inbox</h2>
+          <div class="header-actions">
+            <button class="btn-sync" id="btnSync" title="同步">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M13.5 2.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a.5.5 0 0 1 0-1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 1 0-1h3z"/>
+                <path d="M2.5 13.5a1.5 1.5 0 0 1-1.5-1.5v-3a1.5 1.5 0 0 1 1.5-1.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 1 0 1h-3z"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Filters -->
+        <div class="filters-bar">
+          <select class="filter-status" id="filterStatus">
+            <option value="all">全部状态</option>
+            <option value="active">未完成</option>
+            <option value="completed">已完成</option>
+          </select>
+          <select class="filter-priority" id="filterPriority">
+            <option value="">所有优先级</option>
+            <option value="3">紧急</option>
+            <option value="2">高</option>
+            <option value="1">中</option>
+            <option value="0">低</option>
+          </select>
+          <input type="text" class="search-input" id="searchInput" placeholder="搜索任务...">
+        </div>
+
+        <!-- Add Todo -->
+        <div class="add-todo-bar">
+          <button class="btn-add" id="btnAdd">+ 新建任务</button>
+        </div>
+
+        <!-- Todo Form (hidden by default) -->
+        <div class="todo-form" id="todoForm" style="display: none;">
+          <input type="text" class="input-title" id="todoTitle" placeholder="任务标题">
+          <textarea class="input-description" id="todoDescription" placeholder="描述（可选）"></textarea>
+          <div class="form-row">
+            <input type="datetime-local" class="input-date" id="todoDueDate">
+            <input type="datetime-local" class="input-date" id="todoReminder">
+            <select class="input-priority" id="todoPriority">
+              <option value="0">低</option>
+              <option value="1" selected>中</option>
+              <option value="2">高</option>
+              <option value="3">紧急</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button class="btn-save" id="btnSaveTodo">保存</button>
+            <button class="btn-cancel" id="btnCancelTodo">取消</button>
+          </div>
+        </div>
+
+        <!-- Todo List -->
+        <div class="todo-list" id="todoList"></div>
+
+        <!-- Completed Section -->
+        <div class="completed-section" id="completedSection" style="display: none;">
+          <h3 class="completed-header" id="completedHeader">已完成 (0)</h3>
+          <div class="completed-list" id="completedList"></div>
+        </div>
+      </div>
+
+      <!-- Calendar View -->
+      <div id="calendarView" style="display: none;">
+        <header class="content-header">
+          <button class="btn-back" id="btnCalendarBack">返回列表</button>
+          <h2 class="calendar-title" id="calMonthYear"></h2>
+          <div class="calendar-nav">
+            <button class="btn-cal-nav" id="btnCalPrevMonth">&lt;</button>
+            <button class="btn-cal-nav" id="btnCalNextMonth">&gt;</button>
+          </div>
+        </header>
+        <div class="calendar-container">
+          <div class="cal-weekdays">
+            <div class="cal-weekday">日</div>
+            <div class="cal-weekday">一</div>
+            <div class="cal-weekday">二</div>
+            <div class="cal-weekday">三</div>
+            <div class="cal-weekday">四</div>
+            <div class="cal-weekday">五</div>
+            <div class="cal-weekday">六</div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+
+      <!-- Kanban View -->
+      <div id="kanbanView" style="display: none;">
+        <header class="content-header">
+          <button class="btn-back" id="btnKanbanBack">返回列表</button>
+          <h2 class="kanban-title" id="kanbanTitle">看板</h2>
+          <button class="btn-kanban-config" id="btnKanbanConfig">列配置</button>
+        </header>
+        <div class="kanban-board" id="kanbanBoard"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal" style="display: none;">
+    <div class="modal">
+      <h3 class="modal-title">编辑任务</h3>
+      <input type="hidden" id="editTodoId">
+      <input type="text" class="input-title" id="editTitle" placeholder="任务标题">
+      <textarea class="input-description" id="editDescription" placeholder="描述（可选）"></textarea>
+      <div class="form-row">
+        <input type="datetime-local" class="input-date" id="editDueDate">
+        <input type="datetime-local" class="input-date" id="editReminder">
+        <select class="input-priority" id="editPriority">
+          <option value="0">低</option>
+          <option value="1">中</option>
+          <option value="2">高</option>
+          <option value="3">紧急</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <select class="input-list" id="editList"></select>
+      </div>
+
+      <!-- Subtasks Section -->
+      <div class="subtasks-section">
+        <h4>子任务</h4>
+        <div class="subtasks-list" id="subtasksList"></div>
+        <div class="add-subtask-row">
+          <input type="text" class="input-subtask" id="newSubtaskTitle" placeholder="添加子任务">
+          <button class="btn-add-subtask" id="btnAddSubtask">+</button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-save" id="btnSaveEdit">保存</button>
+        <button class="btn-cancel" id="btnCancelEdit">取消</button>
+        <button class="btn-delete" id="btnDeleteTodo">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal" style="display: none;">
+    <div class="modal modal-settings">
+      <h3 class="modal-title">设置</h3>
+      <div class="modal-settings-content">
+        <div class="settings-section">
+          <h4>应用设置</h4>
+          <div class="setting-row">
+            <label>应用名称</label>
+            <input type="text" id="settingAppTitle" class="setting-input">
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>清单管理</h4>
+          <div class="list-management-section">
+            <div class="list-section-header">
+              <span>活跃清单</span>
+              <button class="btn-new-list-settings" id="btnNewListInSettings">+ 新建清单</button>
+            </div>
+            <div class="active-lists-list" id="activeListsList"></div>
+
+            <div class="archived-section">
+              <h5>归档清单</h5>
+              <div class="archived-lists-list" id="archivedListsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>清单设置</h4>
+          <div class="setting-row">
+            <label>最大清单数量</label>
+            <input type="number" id="settingListMax" class="setting-input" min="1" max="100">
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>待办设置</h4>
+          <div class="setting-row">
+            <label>默认优先级</label>
+            <select id="settingDefaultPriority" class="setting-input">
+              <option value="0">低</option>
+              <option value="1">中</option>
+              <option value="2">高</option>
+              <option value="3">紧急</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label>显示已完成任务</label>
+            <label class="toggle"><input type="checkbox" id="settingShowCompleted"><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions modal-actions">
+        <button class="btn-save" id="btnSaveSettings">保存</button>
+        <button class="btn-cancel" id="btnCancelSettings">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kanban Config Modal -->
+  <div class="modal-overlay" id="kanbanConfigModal" style="display: none;">
+    <div class="modal">
+      <h3 class="modal-title">看板列配置</h3>
+
+      <!-- Template Selection -->
+      <div id="kanbanTemplateSelect">
+        <p class="kanban-template-desc">选择一个模板快速创建看板列：</p>
+        <div class="kanban-template-options">
+          <button class="btn-template" data-template="status">
+            <strong>按状态</strong>
+            <span>待办、已完成</span>
+          </button>
+          <button class="btn-template" data-template="priority">
+            <strong>按优先级</strong>
+            <span>紧急、高、中、低</span>
+          </button>
+          <button class="btn-template" data-template="custom">
+            <strong>自定义</strong>
+            <span>自由添加列</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Column Configuration -->
+      <div id="kanbanConfigContent" style="display: none;">
+        <div id="kanbanColumnsList"></div>
+        <button class="btn-add-column" id="btnAddColumn">+ 添加列</button>
+        <div class="form-actions">
+          <button class="btn-save" id="btnSaveKanbanConfig">保存</button>
+          <button class="btn-cancel" id="btnCancelKanbanConfig">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/listManager.js"></script>
+  <script src="js/settingsModal.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/kanban.js"></script>
+  <script src="js/kanbanConfig.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/todoList.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
