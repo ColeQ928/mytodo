@@ -4,7 +4,7 @@ const http = require('http');
 const fs = require('fs');
 
 const isPkg = process.pkg;
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8999;
 
 // Determine base path
 const basePath = isPkg ? path.dirname(process.execPath) : __dirname;
