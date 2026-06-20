@@ -15,9 +15,9 @@
       </div>
       <nav class="sidebar-nav">
         <ul class="list-list" id="listList"></ul>
-        <button class="btn-calendar" id="btnCalendar">日历</button>
-        <button class="btn-kanban" id="btnKanban">看板</button>
-        <button class="btn-manage-lists" id="btnManageLists">清单管理</button>
+        <button class="btn-calendar" id="btnCalendar" title="日历视图">日历</button>
+        <button class="btn-kanban" id="btnKanban" title="看板视图">看板</button>
+        <button class="btn-manage-lists" id="btnManageLists" title="管理清单">清单管理</button>
       </nav>
     </aside>
 
@@ -51,7 +51,10 @@
             <option value="1">中</option>
             <option value="0">低</option>
           </select>
-          <input type="text" class="search-input" id="searchInput" placeholder="搜索任务...">
+          <div class="search-wrapper">
+            <input type="text" class="search-input" id="searchInput" placeholder="搜索任务...">
+            <button class="search-clear" id="searchClear" style="display:none">×</button>
+          </div>
         </div>
 
         <!-- Add Todo -->
@@ -118,7 +121,7 @@
         <header class="content-header">
           <button class="btn-back" id="btnKanbanBack">返回列表</button>
           <h2 class="kanban-title" id="kanbanTitle">看板</h2>
-          <button class="btn-kanban-config" id="btnKanbanConfig">列配置</button>
+          <button class="btn-kanban-config" id="btnKanbanConfig" title="配置看板列">列配置</button>
         </header>
         <div class="kanban-board" id="kanbanBoard"></div>
       </div>

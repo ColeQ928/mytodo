@@ -52,6 +52,10 @@ const sidebar = {
       if (item) {
         this.activeListId = item.dataset.id;
         this.render();
+        // Reset view to list view
+        document.getElementById('listView').style.display = 'block';
+        document.getElementById('calendarView').style.display = 'none';
+        document.getElementById('kanbanView').style.display = 'none';
         todoList.load();
         todoList.updateHeader();
       }

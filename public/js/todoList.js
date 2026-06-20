@@ -84,17 +84,27 @@ const todoList = {
     document.getElementById('filterStatus').addEventListener('change', e => { this.filters.status = e.target.value; this.load(); });
     document.getElementById('filterPriority').addEventListener('change', e => { this.filters.priority = e.target.value; this.load(); });
     let t;
-    document.getElementById('searchInput').addEventListener('input', e => {
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    searchInput.addEventListener('input', e => {
+      const val = e.target.value.trim();
+      searchClear.style.display = val ? 'block' : 'none';
       clearTimeout(t);
       t = setTimeout(() => {
-        const searchValue = e.target.value.trim();
-        if (searchValue === '') {
+        if (val === '') {
           this.filters.search = null;
         } else {
-          this.filters.search = searchValue;
+          this.filters.search = val;
         }
         this.load();
       }, 300);
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      this.filters.search = null;
+      this.load();
+      searchInput.focus();
     });
     document.getElementById('btnAdd').addEventListener('click', () => todoForm.show());
     document.getElementById('todoList').addEventListener('click', async e => this._handleTodoClick(e));

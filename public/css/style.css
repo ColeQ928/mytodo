@@ -208,6 +208,43 @@ body {
   border-color: var(--primary);
 }
 
+/* Search Wrapper */
+.search-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-wrapper .search-input {
+  padding-right: 28px;
+  width: 100%;
+}
+
+.search-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--text-secondary);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  padding: 0;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.search-clear:hover {
+  opacity: 1;
+}
+
 /* Add Todo Bar */
 .add-todo-bar {
   padding: 12px 24px;

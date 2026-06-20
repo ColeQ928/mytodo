@@ -32,7 +32,7 @@ npm install
 npm start
 ```
 
-然后访问 http://localhost:3000
+然后访问 http://localhost:8999
 
 ## 服务管理
 
@@ -63,7 +63,7 @@ uninstall-autostart.bat
 复制 `.env.example` 为 `.env`，按需修改：
 
 ```
-PORT=3000
+PORT=8999
 WECOM_CORPID=your_corp_id
 WECOM_CORP_SECRET=your_corp_secret
 ```
